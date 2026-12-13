@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Find Land Rover and Jaguar spare parts by name or part number. Order from Hasson Auto Parts on WhatsApp.">
+  <title>Hasson Auto Parts | Land Rover &amp; Jaguar Spare Parts</title>
+  <link rel="icon" href="images/mark.svg">
+  <link rel="preload" href="images/defender.webp" as="image">
+  <link rel="preload" href="fonts/AdwaitaSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="parts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" dir="ltr" aria-label="Hasson Auto Parts">
+        <img src="images/mark.svg" alt="" width="50" height="42">
+        <span>HASSON<small>AUTO PARTS</small></span>
+      </a>
+      <nav id="nav">
+        <a href="#top" data-t="home" class="active">Home</a>
+        <a href="#catalog" data-t="catalog">Parts Catalog</a>
+        <button data-dialog="help" data-t="how">How to Order</button>
+      </nav>
+      <div class="actions">
+        <button id="language"><i data-icon="globe"></i><span lang="ar">العربية</span></button>
+        <button id="saved" data-dialog="saved"><i data-icon="heart"></i><span hidden>0</span></button>
+        <a class="contact wa" target="_blank" rel="noopener noreferrer"><i data-icon="whatsapp"></i><span>WhatsApp</span></a>
+        <button id="menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1><span data-t="marques">Land Rover &amp; Jaguar</span><strong data-t="spares">Spare Parts</strong></h1>
+        <form id="search" role="search">
+          <i data-icon="search"></i>
+          <input type="text" name="q" id="query" placeholder="Search by part name or number" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="clear" hidden><i data-icon="close"></i></button>
+          <button type="submit" data-t="search">Search</button>
+        </form>
+        <div class="popular"><span data-t="popular">Popular</span><button data-type="shock"></button><button data-type="air"></button><button data-type="brake"></button></div>
+      </div>
+    </section>
+    <section id="catalog" class="wrap">
+      <div class="toolbar">
+        <h2 data-t="catalog">Parts Catalog</h2>
+        <span class="count" aria-live="polite"></span>
+        <div class="sort">
+          <i data-icon="sort"></i>
+          <select id="sort"><option value="featured" data-t="featured">Featured</option><option value="az" data-t="az">Name A–Z</option><option value="za" data-t="za">Name Z–A</option><option value="code" data-t="number">Part number</option></select>
+          <i data-icon="down"></i>
+        </div>
+        <div class="view">
+          <button data-view="grid" aria-pressed="true"><i data-icon="grid"></i></button>
+          <button data-view="list" aria-pressed="false"><i data-icon="list"></i></button>
+        </div>
+      </div>
+      <div id="filters"></div>
+      <div id="term" hidden><span></span><button id="reset"><i data-icon="close"></i><span data-t="clear">Clear search</span></button></div>
+      <div id="products" class="cards"></div>
+      <button id="more"><span data-t="more">Show more parts</span><i data-icon="down"></i></button>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><div><h2 data-t="need">Need help finding a part?</h2><p data-t="send">Send us your vehicle model, year and a photo of the part on WhatsApp.</p></div>
+      <a class="contact wa" target="_blank" rel="noopener noreferrer"><i data-icon="whatsapp"></i><bdi dir="ltr">+963 997 641 148</bdi></a>
+    </div>
+    <div class="wrap fine"><span data-t="brand">Hasson Auto Parts</span><span data-t="independent">Independent parts supplier. Photos are for reference. Confirm fitment before ordering.</span></div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <button id="close" autofocus><i data-icon="close"></i></button>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
