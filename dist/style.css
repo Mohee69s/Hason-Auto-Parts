@@ -95,7 +95,15 @@ select{appearance:none;position:relative;padding-inline:41px 37px;height:100%;bo
 .photo-status{display:grid;justify-items:center;gap:8px;color:#59635c;text-align:center;font-size:.81rem}
 .photo-status svg{width:32px;height:32px}
 .photo.loading .photo-status{color:#c8cdca}
-.replacement{display:block;color:#505951;font-size:.8rem;margin-top:4px}
+.photo.text-only{height:auto;min-height:0;justify-items:start;padding:22px 0 15px}
+.photo.text-only .photo-status{display:flex;align-items:center;color:var(--rover);font-weight:650}
+.photo.text-only svg{width:24px;height:24px}
+.cards:not(.list) .text-only{padding-inline-end:34px}
+.cards:not(.list) .text-only+.info{margin-top:auto}
+@media(max-width:390px){.cards:not(.list) .text-only svg{display:none}}
+.list .text-only .photo-status span{display:none}
+.list .photo.text-only,.saved-row .photo.text-only{justify-items:center}
+dialog .request-photo{margin-top:14px;color:var(--rover);text-decoration:underline;text-underline-offset:3px}
 .detail:hover img{transform:scale(1.04)}
 .info{display:block}
 .name{display:block;font-weight:690;font-size:1.14rem;line-height:1.35;letter-spacing:-.022em}

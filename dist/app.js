@@ -45,9 +45,8 @@ const labels = {
   noParts:["No matching parts","لا توجد قطع مطابقة"],tryAgain:["Check the part number or try a different category.","تحقّق من رقم القطعة أو جرّب فئة أخرى."],
   browse:["Browse all parts","تصفّح كل القطع"], noSaved:["Tap the heart on a part to save it here.","اضغط على رمز القلب على القطعة لحفظها هنا."],
   multi:["Ask about saved parts","استفسر عن القطع المحفوظة"],ask:["Contact us on WhatsApp","تواصل معنا عبر واتساب"],
-  unavailable:["Photo unavailable","الصورة غير متوفرة"],
-  beltReference:["Steering rack belt shown for reference","صورة توضيحية لسير علبة التوجيه"],
-  replacement:["Replacement shown","صورة البديل"],
+  requestPhoto:["Request a photo","اطلب صورة القطعة"],
+  photoMessage:["Hello H&H Auto Parts, could you send a photo of this part and its label?","مرحباً H&H لقطع السيارات، هل يمكنكم إرسال صورة لهذه القطعة وملصقها؟"],
   conflict:["Land Rover lists LR143422 as the complete steering gear. Please send a photo of the label to confirm which part you need.","تدرج لاند روفر الرقم LR143422 لعلبة التوجيه الكاملة. أرسل صورة الملصق لتأكيد القطعة المطلوبة."],
   supplier:["Supplier photo for reference.","صورة من المورّد للتوضيح."],
   confirm:["Send your vehicle model and year on WhatsApp to confirm fitment and availability.","أرسل طراز سيارتك وسنة الصنع عبر واتساب للتأكد من توافق القطعة وتوفّرها."],
@@ -68,7 +67,9 @@ const parts = groups.flatMap(([type,en,ar,category,codes]) =>
   codes.split(" ").map(code => ({type,en,ar,category,code})));
 const initial = ["RPD501110","LR161843","LR020367","LR133455","LR064185","SEM500070","LR032135","LR072610","LR044853","LR056138","LR065238","LR133579"];
 const byCode = code => parts.find(p => p.code === code);
-const featured = [...initial.map(byCode).filter(Boolean),...parts.filter(p => !initial.includes(p.code))];
+// Keep the existing priority within each group and put reviewed photos first.
+const featured = [...initial.map(byCode).filter(Boolean),...parts.filter(p => !initial.includes(p.code))]
+  .sort((a,b)=>Number(!!photos[b.code])-Number(!!photos[a.code]));
 const query = $("#query"), modal = $("#modal"), products = $("#products");
 // Keep the original storage namespace so existing visitors retain their saved parts and language.
 const get = key => {try {return localStorage.getItem("hasson."+key)} catch {return null}};
@@ -77,8 +78,8 @@ const saved = new Set((get("saved")||"").split(",").filter(byCode));
 let ar = get("language")==="ar", category = "all", limit = 12, kind = "";
 const t = key => labels[key][ar?1:0];
 const nameOf = part => part[ar?"ar":"en"];
-const waLink = (items=[]) => whatsapp + encodeURIComponent(items.length
-  ? t("message")+"\n"+items.map(p=>nameOf(p)+" ("+p.code+")").join("\n")
+const waLink = (items=[],message="message") => whatsapp + encodeURIComponent(items.length
+  ? t(message)+"\n"+items.map(p=>nameOf(p)+" ("+p.code+")").join("\n")
   : t("general"));
 const link = (items,label) => '<a href="'+waLink(items)+'" target="_blank" rel="noopener noreferrer" class="wa">'+icon("whatsapp")+t(label)+'</a>';
 function normalize(value) {
@@ -93,57 +94,42 @@ function matches(p) {
   const text = normalize([p.en,p.ar,aliases[p.type],...labels[p.category],number].join(" "));
   return number.includes(q.replaceAll(" ","")) || q.split(" ").every(word=>text.includes(word));
 }
-function photoNote(p) {
-  if(p.code==="LR143422") return `<span class="replacement">${t("beltReference")}</span>`;
-  const code = replacements[p.code];
-  return code ? `<span class="replacement">${t("replacement")} <bdi dir="ltr">${code}</bdi></span>` : "";
-}
 function photo(p) {
-  return `<span class="photo" data-photo="${p.code}">
-    <span class="photo-status">${icon(p.category)}<span>${t("unavailable")}</span></span>
+  const hasPhoto = Boolean(photos[p.code]);
+  return `<span class="photo${hasPhoto?"":" text-only"}"${hasPhoto?' data-photo="'+p.code+'"':""}>
+    <span class="photo-status" aria-hidden="true">${icon(p.category)}<span lang="en" dir="ltr">Land Rover</span></span>
   </span>`;
 }
-// Reuse a working source when the same part is rendered again or opened in a dialog.
-const workingPhotos = new Map();
 function loadPhotos(root) {
   root.querySelectorAll("[data-photo]").forEach(frame=>{
     const code = frame.dataset.photo;
-    if(!photos[code]) return;
-    const sources = [...new Set([workingPhotos.get(code), photos[code], ...(backupPhotos[code] || [])].filter(Boolean))];
-    let index = 0;
     const img = new Image();
-    img.alt = code==="LR143422" ? t("beltReference") : nameOf(byCode(code))+" "+(replacements[code] || code);
+    img.alt = nameOf(byCode(code))+" "+code;
     img.referrerPolicy = "no-referrer";
     img.loading = root===products ? "lazy" : "eager";
     img.decoding = "async";
     const failed = ()=>{
-      if(!frame.isConnected) return;
-      if(workingPhotos.get(code) === sources[index]) workingPhotos.delete(code);
-      if(++index < sources.length){
-        img.src = sources[index];
-        return;
-      }
       img.remove();
       frame.classList.remove("loading","ready");
-      frame.parentElement?.querySelectorAll(".reference, .replacement").forEach(note=>note.hidden=true);
+      frame.classList.add("text-only");
+      frame.parentElement?.querySelectorAll(".reference").forEach(note=>note.hidden=true);
     };
     img.onerror = failed;
     img.onload = ()=>{
       if(img.naturalWidth<64 || img.naturalHeight<64) return failed();
-      workingPhotos.set(code,sources[index]);
       frame.classList.remove("loading");
       frame.classList.add("ready");
     };
     frame.classList.add("loading");
     frame.append(img);
-    img.src = sources[index];
+    img.src = photos[code];
   });
 }
 function card(p,compact=false) {
   const has = saved.has(p.code);
   return `<article class="${compact?"saved-row":"card"}">
     <button class="detail" data-part="${p.code}">${photo(p)}
-      <span class="info"><span class="name">${nameOf(p)}</span><bdi class="code" dir="ltr">${p.code}</bdi>${photoNote(p)}</span>
+      <span class="info"><span class="name">${nameOf(p)}</span><bdi class="code" dir="ltr">${p.code}</bdi></span>
     </button>
     <button class="favorite" data-save="${p.code}" aria-pressed="${has}" aria-label="${t(has?"remove":"save")} ${p.code}">${icon("heart")}</button>
     ${compact?"":`<a class="order" href="${waLink([p])}" target="_blank" rel="noopener noreferrer" aria-label="${t("order")} ${p.code}">${icon("whatsapp")}<span>${t("order")}</span><span class="short">${t("short")}</span></a>`}
@@ -210,8 +196,11 @@ function show(dialog,code) {
   } else {
     const p=byCode(code);
     content.innerHTML=`${photo(p)}<h2 id="modal-title">${nameOf(p)}</h2>
-      <span class="code">${t("number")} <bdi dir="ltr">${code}</bdi></span>${photoNote(p)}
-      <p class="${code==="LR143422"?"conflict":"reference"}">${t(code==="LR143422"?"conflict":"supplier")}</p><p>${t("confirm")}</p>${link([p],"order")}`;
+      <span class="code">${t("number")} <bdi dir="ltr">${code}</bdi></span>
+      ${code==="LR143422"?`<p class="conflict">${t("conflict")}</p>`:""}
+      ${photos[code]?`<p class="reference">${t("supplier")}</p>`:""}
+      <p>${t("confirm")}</p>${link([p],"order")}
+      <a class="request-photo" href="${waLink([p],"photoMessage")}" target="_blank" rel="noopener noreferrer">${t("requestPhoto")}</a>`;
   }
   if(!modal.open) modal.showModal();
   modal.scrollTop=0;
