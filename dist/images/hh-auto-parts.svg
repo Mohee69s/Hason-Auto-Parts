@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 404 118" role="img" aria-labelledby="name">
+  <title id="name">H&amp;H Auto Parts</title>
+  <g fill="#f3bd51">
+    <path id="h" d="M25 0h64L73 32h43l16-32h46l-43 85H89l16-30H61L46 85H0l36-72Z"/>
+    <use xlink:href="#h" x="226"/>
+    <path d="M0 102h40v8H0zm364 0h40v8h-40z"/>
+  </g>
+  <path transform="translate(24 0) scale(.87 1)" fill="#fff" fill-rule="evenodd" d="M211 13c13 0 18 6 15 15-3 9-11 14-21 17l7 7 9-10h18l-18 20 14 15h-23l-5-5c-9 5-18 7-30 7-19 0-27-7-22-20 4-10 12-15 24-19-4-4-5-8-3-13 4-10 14-14 28-14zm-10 11c-8 0-12 5-6 12 7-2 12-4 13-8 1-3-1-4-7-4zm-14 25c-7 2-12 6-12 11 0 7 12 8 23 3z"/>
+  <g fill="#fff" fill-rule="evenodd" transform="translate(48 94) scale(.9565 1)">
+    <path id="a" d="M0 24 12 0h12l12 24h-9l-2-4H11l-2 4zm14-10h8l-4-8z"/>
+    <path d="M39 0h8v15q0 3 3 3h8q3 0 3-3V0h8v16q0 8-9 8H48q-9 0-9-8z"/>
+    <path id="t" d="M73 0h30v6H92v18h-8V6H73z"/>
+    <path d="M116 0h14q9 0 9 9v6q0 9-9 9h-14q-9 0-9-9V9q0-9 9-9zm2 6q-3 0-3 3v6q0 3 3 3h10q3 0 3-3V9q0-3-3-3z"/>
+    <path d="M155 0h22q8 0 8 8v2q0 8-8 8h-14v6h-8zm8 6v6h11q3 0 3-3t-3-3z"/>
+    <use xlink:href="#a" x="184"/>
+    <path d="M224 24V0h22q8 0 8 8v1q0 6-6 7l8 8h-11l-7-7h-6v7zm8-18v5h11q3 0 3-2.5T243 6z"/>
+    <use xlink:href="#t" x="185"/>
+    <path d="M292 24v-6h20q2 0 2-1.6t-2-1.6h-12q-8 0-8-7.4T300 0h21v6h-19q-2 0-2 1.6t2 1.6h12q8 0 8 7.4t-8 7.4z"/>
+  </g>
+</svg>

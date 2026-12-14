@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44"><path fill="#f3bd51" d="M12 2H25L20.4 16.7H32L36.6 2H50L37.6 42H24.2L28.8 27.1H17.2L12.6 42H0Z"/><path fill="#f3bd51" d="M53 2H56L43.6 42H40.6Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>H&amp;H</title>
+  <rect width="32" height="32" rx="6" fill="#101211"/>
+  <g transform="translate(6 6) skewX(-12)">
+    <path fill="#f3bd51" d="M0 0h4v8h4V0h4v20H8v-8H4v8H0z"/>
+    <path fill="#fff" d="M13 0h4v8h4V0h4v20h-4v-8h-4v8h-4z"/>
+  </g>
+</svg>
