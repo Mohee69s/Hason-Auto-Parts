@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 404 118" role="img" aria-labelledby="name">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-2 -2 408 122" role="img" aria-labelledby="name">
   <title id="name">H&amp;H Auto Parts</title>
-  <g fill="#f3bd51">
+  <g fill="#005a2b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
     <path id="h" d="M25 0h64L73 32h43l16-32h46l-43 85H89l16-30H61L46 85H0l36-72Z"/>
     <use xlink:href="#h" x="226"/>
     <path d="M0 102h40v8H0zm364 0h40v8h-40z"/>
